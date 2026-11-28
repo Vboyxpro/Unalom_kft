@@ -97,7 +97,7 @@ document.addEventListener('DOMContentLoaded', () => {
     e.preventDefault();
 
     const originalText = quoteSubmitBtn.textContent;
-    quoteSubmitBtn.textContent = 'Ásítás közben küldés...';
+    quoteSubmitBtn.textContent = 'Küldés, de lassan...';
     quoteSubmitBtn.disabled = true;
 
     const payload = {
