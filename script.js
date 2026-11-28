@@ -88,7 +88,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const quoteForm = document.getElementById('quoteForm');
   const quoteSubmitBtn = document.getElementById('quoteSubmitBtn');
 
-  const SCRIPT_URL = 'IDE_MASOLD_A_SAJAT_EXEC_URL_CIMET';
+  const SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbwwdt9zXYZ37lZErY5vh_TfGEgRo2egORj8ay0eXjMiS47aErqEEFNkSQTb7ftkoBKWlQ/exec';
 
   openQuoteModal.addEventListener('click', () => quoteModal.classList.add('open'));
   closeQuote.addEventListener('click', () => quoteModal.classList.remove('open'));
