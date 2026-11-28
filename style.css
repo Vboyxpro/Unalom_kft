@@ -94,18 +94,20 @@ body {
   letter-spacing: -0.02em;
 }
 
-.logo-circle {
+.logo-img {
   width: 36px;
   height: 36px;
   border-radius: 50%;
+  object-fit: cover;
   background-color: var(--white);
-  color: var(--btn-blue-text);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-weight: 800;
-  font-size: 1.15rem;
+  display: block;
 }
+
+.footer-logo .logo-img {
+  width: 32px;
+  height: 32px;
+}
+
 
 .nav-links {
   display: flex;
@@ -452,10 +454,9 @@ body {
   gap: 20px;
 }
 
-.footer-logo .logo-circle {
+.footer-logo .logo-img {
   width: 32px;
   height: 32px;
-  font-size: 1rem;
 }
 
 .footer-logo .logo-text {
