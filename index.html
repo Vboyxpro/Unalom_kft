@@ -292,17 +292,18 @@
       <button class="modal-close" id="closeQuote">&times;</button>
       <h3>Unalmas ajánlatkérés</h3>
       <p class="modal-sub">Töltse ki az űrlapot, és munkatársaink 3-5 munkaéven belül jelentkeznek.</p>
-      <form id="quoteForm">
-        <input type="text" class="modal-input" placeholder="Az Ön neve" required>
-        <input type="email" class="modal-input" placeholder="E-mail cím" required>
-        <select class="modal-input">
-          <option>Időhúzás és várakoztatás</option>
-          <option>Értelmetlen értekezlet szervezése</option>
-          <option>Teljes motivációcsökkentés</option>
-          <option>Csak nézelődöm, mert unatkozom</option>
+            <form id="quoteForm">
+        <input type="text" name="name" class="modal-input" placeholder="Az Ön neve" required>
+        <input type="email" name="email" class="modal-input" placeholder="E-mail cím" required>
+        <select name="service" class="modal-input">
+          <option value="Időhúzás és várakoztatás">Időhúzás és várakoztatás</option>
+          <option value="Értelmetlen értekezlet szervezése">Értelmetlen értekezlet szervezése</option>
+          <option value="Teljes motivációcsökkentés">Teljes motivációcsökkentés</option>
+          <option value="Csak nézelődöm, mert unatkozom">Csak nézelődöm, mert unatkozom</option>
         </select>
-        <button type="submit" class="btn-primary full-width">Küldés</button>
+        <button type="submit" id="quoteSubmitBtn" class="btn-primary full-width">Küldés lassítva</button>
       </form>
+
     </div>
   </div>
 
