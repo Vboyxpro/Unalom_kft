@@ -86,15 +86,43 @@ document.addEventListener('DOMContentLoaded', () => {
   const openQuoteModal = document.getElementById('openQuoteModal');
   const closeQuote = document.getElementById('closeQuote');
   const quoteForm = document.getElementById('quoteForm');
+  const quoteSubmitBtn = document.getElementById('quoteSubmitBtn');
+
+  const SCRIPT_URL = 'IDE_MASOLD_A_SAJAT_EXEC_URL_CIMET';
 
   openQuoteModal.addEventListener('click', () => quoteModal.classList.add('open'));
   closeQuote.addEventListener('click', () => quoteModal.classList.remove('open'));
 
-  quoteForm.addEventListener('submit', (e) => {
+  quoteForm.addEventListener('submit', async (e) => {
     e.preventDefault();
-    quoteModal.classList.remove('open');
-    quoteForm.reset();
-    showToast('Ajánlatkérését rögzítettük. Várható válaszidő: 4–6 hét.');
+
+    const originalText = quoteSubmitBtn.textContent;
+    quoteSubmitBtn.textContent = 'Ásítás közben küldés...';
+    quoteSubmitBtn.disabled = true;
+
+    const payload = {
+      name: quoteForm.elements['name'].value,
+      email: quoteForm.elements['email'].value,
+      service: quoteForm.elements['service'].value
+    };
+
+    try {
+      await fetch(SCRIPT_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+
+      quoteModal.classList.remove('open');
+      quoteForm.reset();
+      showToast('Ajánlatkérését unottan rögzítettük a táblázatban!');
+    } catch (error) {
+      showToast('Hiba történt. Még a szerver is elaludt.');
+    } finally {
+      quoteSubmitBtn.textContent = originalText;
+      quoteSubmitBtn.disabled = false;
+    }
   });
 
   [searchModal, quoteModal].forEach(modal => {
