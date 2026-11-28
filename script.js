@@ -116,7 +116,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
       quoteModal.classList.remove('open');
       quoteForm.reset();
-      showToast('Ajánlatkérését unottan rögzítettük a táblázatban!');
+      showToast('Ajánlatkérés rögzítve!');
     } catch (error) {
       showToast('Hiba történt. Még a szerver is elaludt.');
     } finally {
